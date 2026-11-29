@@ -31,7 +31,7 @@ def settings(request):
     return Settings(_env_file=ROOT_DIR / f'.env.{flag_name}')
 
 @pytest.fixture
-def api_client(settings):
+def post_api_client(settings):
     return PostApiClient(settings.base_url)
 
 @pytest.fixture
