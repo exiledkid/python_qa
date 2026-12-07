@@ -37,12 +37,14 @@ def post_api_client(settings):
 @pytest.fixture
 def db_client():
     db = DbClient()
-    db.create_posts_table()
+    try:
+        db.create_posts_table()
 
-    yield db
+        yield db
 
-    db.clear_posts()
-    db.close()
+        db.clear_created_posts()
+    finally:
+        db.close()
 
 @pytest.fixture
 def login_page(page):
